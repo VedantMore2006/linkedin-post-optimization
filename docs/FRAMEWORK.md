@@ -44,6 +44,13 @@ experiments/<YYYY-MM-DD>_<topic-slug>/
 
 `<topic-slug>` should be short and stable, e.g. `2026-12-07_day10-update`.
 
+If the topic is the account's actual daily build-update post (not a
+standalone deep-dive), `topic.md` must state the exact day number
+explicitly as a hard constraint every arm receives — don't rely on the
+folder name or metadata to carry it. See `docs/JUDGING_CRITERIA.md`
+Amendment 2: a daily-update candidate that omits the day number in its
+body text is scored down for it, not just corrected by hand afterward.
+
 ### Mandatory rule: an experiment isn't done until its attachment exists
 
 A post is not `editorially_ready` if its topic needed a visual and `winner.md`

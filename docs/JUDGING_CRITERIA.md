@@ -52,6 +52,30 @@ check structural, so a future pilot's judge — human or model — catches a
 mechanism-free "fast because we optimized it" draft automatically, without
 relying on the account owner noticing it again by hand.
 
+### Amendment 2 — daily-update topics must carry "Day N" framing (2026-12-07)
+
+**What happened:** the Day 10 pilot's winning draft (arm H) never actually
+said "Day 10" anywhere in the post body — the experiment folder and
+metadata were labeled Day 10, but the finalized text wasn't. The account
+owner caught this and fixed it by hand in the archive, consistent with
+their standing house rule (`pre-school_monitoring_system/CLAUDE.md`,
+"Day-number framing: only the actual daily build-update post gets Day N
+framing").
+
+**The fix:** when `topic.md` marks a brief as the account's literal daily
+build-update post (not a standalone deep-dive — see the house rule's
+distinction), every candidate in that experiment must include the correct
+day number in its body text, not just in the experiment's own filename or
+metadata. A candidate missing this cannot score above **2/4 on Q2**
+(audience/semantic relevance) for a daily-update brief, since the post is
+failing to correctly signal what it is to the reader.
+
+**Enforcement going forward:** `topic.md` for any daily-update brief must
+state the exact day number explicitly in its constraints section (not just
+imply it from the date), so every arm — including the base control — is
+working from the same explicit requirement, the same way the account's
+other house rules are already passed to every arm as hard constraints.
+
 ## Notes
 
 - Judging should still be done blind to which arm produced which candidate
