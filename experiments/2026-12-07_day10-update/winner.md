@@ -27,25 +27,34 @@ Measured on two real test clips: PyTorch 0.81–0.94 FPS. OpenVINO INT8 (yolo11n
 
 The honest part: that speed cost recall. Detected kids dropped 27→22 on one clip; teacher detection held at 31.9% on the other, carried over from a Day 9 threshold change. Day 11 recovers that without giving the speed back.
 
-Attached: the CPU-time and FPS table, both clips, before and after.
+Attached: two charts, both clips — the CPU-time and FPS win, and the detection-recall trade-off that comes with it.
 
 #ComputerVision #ObjectTracking #BuildInPublic #VitalsNVectors
 
 ## Attachments — rendered (see `attachments/`)
 
-- **`post_day10_cpu_benchmark_chart.jpg`** — the LinkedIn attachment itself:
+- **`post_day10_cpu_benchmark_chart.jpg`** — the first LinkedIn attachment:
   a grouped bar chart, PyTorch vs. yolov8s-pose INT8 vs. yolo11n-pose INT8,
   FPS and CPU-time-reduction % per test clip. Used as a plain image per this
   account's established rule (not a long table, not >20 visuals, so no PDF
   needed for the post itself).
-- **`post_day10_cpu_benchmark.pdf`** — a supplementary 3-page landscape
-  record (title page, the same chart shown full-page without cropping,
-  exact-figures table) built as this experiment's fuller "demo" artifact;
-  not the LinkedIn attachment, kept here and in the main project for
+- **`post_day10_detection_recall_chart.jpg`** — the second LinkedIn
+  attachment, added to show the honest cost side of the same benchmark: a
+  matching grouped bar chart (same palette/layout as the CPU chart) of
+  median kids detected per clip across PyTorch / yolov8s-pose INT8 /
+  yolo11n-pose INT8, with max annotated per bar. Ships as a 2-image
+  carousel alongside the CPU chart, per the account's "default to images"
+  rule (only 2 visuals total, well under the 20-image carousel limit).
+- **`post_day10_cpu_benchmark.pdf`** — a supplementary 4-page landscape
+  record (title page, the CPU/FPS chart full-page without cropping, the
+  new detection-recall chart full-page without cropping, exact-figures
+  table) built as this experiment's fuller "demo" artifact; not the
+  LinkedIn attachment, kept here and in the main project for
   reference/documentation.
 
-Both copied into the main project at
-`demos/linkedin_post_visuals/post_day10_cpu_benchmark_chart.jpg` and
+All three copied into the main project at
+`demos/linkedin_post_visuals/post_day10_cpu_benchmark_chart.jpg`,
+`demos/linkedin_post_visuals/post_day10_detection_recall_chart.jpg`, and
 `demos/linkedin_post_visuals/post_day10_cpu_benchmark.pdf`, and the post
 text appended to `docs/linkedin_posts/LINKEDIN_POSTS_ARCHIVE.md` there.
 
