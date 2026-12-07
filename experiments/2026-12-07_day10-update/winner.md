@@ -31,17 +31,28 @@ Attached: the CPU-time and FPS table, both clips, before and after.
 
 #ComputerVision #ObjectTracking #BuildInPublic #VitalsNVectors
 
-## Visual plan
+## Attachments — rendered (see `attachments/`)
 
-One landscape image: a simple table/bar comparison, PyTorch vs. yolov8s-pose
-INT8 vs. yolo11n-pose INT8, FPS and CPU-time-reduction % per test clip (clip
-1, clip 6). Default to a plain image per this account's established rule
-(no PDF needed — not a long table, not >20 visuals).
+- **`post_day10_cpu_benchmark_chart.jpg`** — the LinkedIn attachment itself:
+  a grouped bar chart, PyTorch vs. yolov8s-pose INT8 vs. yolo11n-pose INT8,
+  FPS and CPU-time-reduction % per test clip. Used as a plain image per this
+  account's established rule (not a long table, not >20 visuals, so no PDF
+  needed for the post itself).
+- **`post_day10_cpu_benchmark.pdf`** — a supplementary 3-page landscape
+  record (title page, the same chart shown full-page without cropping,
+  exact-figures table) built as this experiment's fuller "demo" artifact;
+  not the LinkedIn attachment, kept here and in the main project for
+  reference/documentation.
+
+Both copied into the main project at
+`demos/linkedin_post_visuals/post_day10_cpu_benchmark_chart.jpg` and
+`demos/linkedin_post_visuals/post_day10_cpu_benchmark.pdf`, and the post
+text appended to `docs/linkedin_posts/LINKEDIN_POSTS_ARCHIVE.md` there.
 
 ## What would need to happen before this is `authorized_to_publish`
 
-1. You review and approve this exact text (or request edits).
-2. The comparison visual gets built and attached.
+1. You review and approve this exact text (or request edits) — done.
+2. The comparison visual is built and attached — done.
 3. You post it yourself — no tool here has LinkedIn posting access, and
    none of the six repos' publishing/auth integrations are enabled (see
    `artifacts/repo-audit.json`).

@@ -37,10 +37,38 @@ experiments/<YYYY-MM-DD>_<topic-slug>/
 │   ├── <skill-name>.md    # each skill's generated post, verbatim
 │   └── ...
 ├── scorecard.md           # judging scores for every candidate, with notes
-└── winner.md              # the exact text + visual plan that got published
+├── winner.md              # the exact text + visual plan that got published
+└── attachments/           # the actual rendered attachment(s) for the winner
+    └── ...                # (chart image, PDF, etc. — not just the plan for one)
 ```
 
 `<topic-slug>` should be short and stable, e.g. `2026-12-07_day10-update`.
+
+### Mandatory rule: an experiment isn't done until its attachment exists
+
+A post is not `editorially_ready` if its topic needed a visual and `winner.md`
+only describes one. This was missed once (the 2026-12-07 Day 10 pilot
+shipped a "visual plan" paragraph in `winner.md` with no rendered file next
+to it) and is now a hard rule, not a reminder:
+
+1. If the topic has real numbers to show (a benchmark, a before/after, a
+   comparison table), the winning candidate's `winner.md` **must** specify
+   exactly what attachment it needs.
+2. That attachment must then actually be rendered and placed in the
+   experiment's `attachments/` folder before the experiment is marked done
+   — not left as a description for a human to build later.
+3. Follow this account's established attachment rules (from the main
+   project's `CLAUDE.md`): default to a plain image (LinkedIn supports up
+   to 20 in a carousel); only build a PDF when there are more than 20
+   visuals, a long data table, or fixed per-page captions a raw image
+   carousel can't carry. PDFs are landscape, and images inside them are
+   shown in full (not cropped) unless a forced zoom-fill crop is explicitly
+   requested for a single hero image.
+4. Once the final post is approved, both the post text and its rendered
+   attachment(s) get copied into the main project's
+   `docs/linkedin_posts/LINKEDIN_POSTS_ARCHIVE.md` and
+   `demos/linkedin_post_visuals/` respectively — that account's live record,
+   not a copy that only exists inside this lab.
 
 ## Skills
 
