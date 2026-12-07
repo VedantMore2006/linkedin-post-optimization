@@ -97,3 +97,12 @@ This is a live example of why the protocol insists on human review before
 finalizing a winner: the single-judge score alone picked R5; the account
 owner's read of R5 caught something the rubric's Q3 weighting under-scored
 on the first pass, and the ensemble it produced now beats every original arm.
+
+## Rubric amendment triggered by this experiment
+
+This pilot's judging gap (R5 passed Q3 while being mechanism-thin) is now a
+permanent rubric amendment: `docs/JUDGING_CRITERIA.md`, Amendment 1. Future
+technical-build pilots inherit this check automatically — a draft that
+reports results without the underlying mechanism cannot score above 2/4 on
+Q3, which should prevent this exact gap from reaching "pass" again without a
+human catching it by hand each time.

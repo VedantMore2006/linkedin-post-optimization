@@ -1,34 +1,63 @@
 # Judging Criteria
 
-**Version:** v0 (placeholder — to be replaced once the real rubric is provided)
+**Version:** v1
 **Last updated:** 2026-12-07
+**Supersedes:** v0 (see git history — the original 7-axis/35-point
+placeholder, replaced once a real rubric was available)
 
-This file holds the live scoring rubric used to judge candidate posts against
-each other within one experiment. It is expected to change over time as we
-learn what actually predicts real-world performance (see
-`records/analytics_log.csv`) — when it does, bump the version and date above,
-and keep the old version in git history rather than deleting it.
+## Primary rubric
 
-## Placeholder structure (replace with the real criteria when given)
+Judging uses the 100-point, Q1–Q10 rubric with hard gates G1–G5 from
+`docs/linkedin_posts/LinkedIn_Agent_Research_and_Benchmark_Protocol.md`
+(main project, Section 7) — not a rubric maintained locally. That document
+is the source of truth for weights and 0/2/4 anchors. This file holds only
+the **local amendments** this account has had to make to it after a pilot
+exposed a gap, so the reasoning survives even after the upstream document
+stops changing.
 
-Score each candidate 1-5 on each axis, then sum for a total:
+## Local amendments
 
-| Axis | What it measures |
-|---|---|
-| Hook strength | Does the first line earn a "wait, what?" from the target audience in under 2 seconds? |
-| Clarity | Could a non-expert reader (recruiter) follow the core claim without CV jargon getting in the way? |
-| Technical credibility | Would a computer-vision engineer reading this nod along rather than wince? |
-| Honesty / limitations | Does it include real, specific limitations rather than vague disclaimers? |
-| Structure / scannability | Can the post be skimmed in ~10 seconds and still land? |
-| Call-to-action / closer | Does the ending invite a reaction (comment, follow, share) without being needy? |
-| Hashtag fit | Are the hashtags aligned with what's empirically worked for this account (see the main project's `docs/linkedin_posts/`)? |
+### Amendment 1 — Q3 "practical utility" must include mechanism, not just result (2026-12-07)
 
-Total: out of 35.
+**What happened:** the 2026-12-07 Day 10 pilot
+(`experiments/2026-12-07_day10-update/`) produced a winner (arm R5, 86/100)
+that stated every number correctly and scored a *passing* 10.5/14 on Q3, but
+only reported outcomes ("we cached it, we exported to INT8, CPU time dropped
+92.7%") with no explanation of *why* any fix worked. A human read caught
+this; the rubric's own Q3 anchor ("useful principle, diagnostic, trade-off
+or action readers can apply") didn't catch it, because a correct-but-shallow
+causal chain can still read as "exemplary" on a quick pass.
+
+**The fix:** Q3 is reinterpreted locally as requiring BOTH of:
+1. What was done (the original anchor's bar), AND
+2. **Why it worked** — the actual mechanism, stated specifically enough
+   that a reader could apply the same reasoning to a different problem.
+   "We cached the calibration, so it stopped redoing a 450-frame pass every
+   run" passes. "We made it faster by optimizing the pipeline" does not,
+   even if a number follows it.
+
+**Enforcement:** a candidate that states results without mechanism may not
+score above **2/4 on Q3**, regardless of how clean its prose or how correct
+its numbers are. This caps its total low enough that a mechanism-free draft
+cannot pass the ≥85 threshold on technical-build topics (T1–T5 shaped
+briefs) even if every other axis is strong. For non-technical topics (T6–T8:
+career milestones, opinions, non-CV subjects) where there may be no
+"mechanism" to explain, judge Q3 by the original anchor instead — this
+amendment applies specifically to technical/build-update content.
+
+**Why this belongs in the rubric and not just in one draft's fix:** patching
+the one winning post would only have fixed Day 10. The judging gap would
+still exist for every future technical-build brief. This amendment makes the
+check structural, so a future pilot's judge — human or model — catches a
+mechanism-free "fast because we optimized it" draft automatically, without
+relying on the account owner noticing it again by hand.
 
 ## Notes
 
-- Judging should be done blind to which skill produced which candidate where
-  practical, to avoid bias toward a skill just because of its source.
-- Ties should be broken by predicted reach potential, not writing polish.
-- This rubric will be replaced wholesale once the actual judging criteria
-  (to be provided) is available — don't over-invest in this placeholder.
+- Judging should still be done blind to which arm produced which candidate
+  where practical, to avoid bias toward a skill just because of its source.
+- Amendments accumulate here, numbered, with the date and the experiment
+  that triggered each one. Don't delete a superseded amendment — if the
+  upstream protocol rubric is later revised to cover the same gap natively,
+  note that here and mark the local amendment retired, rather than removing
+  it.
