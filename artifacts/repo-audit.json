@@ -1,0 +1,95 @@
+{
+  "audit_date": "2026-12-07",
+  "note": "Qualitative inspection of public READMEs/SKILL.md/source files only. No execution of untrusted code, no network credentials used, no LinkedIn scraping or automation performed. All six repos cloned read-only into vendor/ for inspection.",
+  "repos": [
+    {
+      "id": "R1",
+      "name": "liftli-ai/linkedin-agent-skills",
+      "url": "https://github.com/liftli-ai/linkedin-agent-skills.git",
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "license": "MIT",
+      "discovered_skills_count": 31,
+      "relevant_entry_points": ["skills/linkedin-agent", "skills/linkedin-voice", "skills/linkedin-hook-generator", "skills/linkedin-post-rewriter", "skills/ai-sounding-post-checker"],
+      "blocked_or_excluded": ["skills/linkedin-publish (direct account mutation; disabled per protocol G2/G4, no live posting)"],
+      "test_status": "not yet run through tournament",
+      "notes": "Large modular router with duplicate copies under plugins/liftli/ (plugin-packaged variant of the same skills). Use skills/ as canonical source; ignore plugins/ duplicate to avoid double-counting."
+    },
+    {
+      "id": "R2",
+      "name": "AdrienCastelain/linkedin-growth-engine",
+      "url": "https://github.com/AdrienCastelain/linkedin-growth-engine.git",
+      "commit": "adf10d9c71814834bcd763837169e60a34bdfff7",
+      "license": "MIT",
+      "discovered_skills_count": 1,
+      "relevant_entry_points": ["SKILL.md", "rulebook/linkedin-growth-engine-rulebook.md"],
+      "blocked_or_excluded": [],
+      "test_status": "not yet run through tournament",
+      "notes": "Single editorial rulebook/workflow, not a multi-skill router. Treat its style rules as testable preferences (per protocol 2.R2), not platform facts. docs/scheduling-options.md mentions scheduling integrations -- not used, no scheduling/publishing enabled."
+    },
+    {
+      "id": "R3",
+      "name": "hrudaymahajan/linkedin-master",
+      "url": "https://github.com/hrudaymahajan/linkedin-master.git",
+      "commit": "1817c43da8b6758f02d53a727a3161bd1c2db7f3",
+      "license": "MIT",
+      "discovered_skills_count": 12,
+      "relevant_entry_points": ["skills/linkedin-research", "skills/linkedin-strategy", "skills/linkedin-visuals", "skills/linkedin-writing", "skills/linkedin-analytics", "skills/linkedin-quality"],
+      "blocked_or_excluded": [
+        "skills/linkedin-publishing (live posting; disabled)",
+        "skills/linkedin-auth (account auth/session; disabled)",
+        "references/sources/browsing-skills/* (bundled umbrella site-browsing skill covering linkedin.com and others -- this is reference/attribution material from its build process, not a module we will invoke; excluded entirely to avoid any live-site browsing/scraping)"
+      ],
+      "test_status": "not yet run through tournament",
+      "notes": "Aggregates work from 5 source repos (incl. Jakeschincariol, Linked-API, quantumbyte31, browsing-skills) -- not an independent design lineage per protocol 2.R3 caveat. Audit license obligations of bundled sources before any derivative publication; all sources found so far are MIT-compatible per their own SOURCE.md files."
+    },
+    {
+      "id": "R4",
+      "name": "TheZaraAI/linkedin-viral-toolkit",
+      "url": "https://github.com/TheZaraAI/linkedin-viral-toolkit.git",
+      "commit": "261f7572ebd57501f00dba26bc55c71403a854c4",
+      "license": "MIT",
+      "discovered_skills_count": 4,
+      "relevant_entry_points": ["skills/linkedin-post-writer", "skills/linkedin-swipe"],
+      "blocked_or_excluded": [
+        "skills/linkedin-analyzer's documented historical-data path (skills/linkedin-analyzer/references/apify-extraction.md instructs the user to pay a third-party service, Apify, to scrape a LinkedIn profile's posts). NOT used. Protocol 2.R4 explicitly requires independently establishing platform authorization before any such extraction, and we have not done so.",
+        "skills/viral-post-capture (depends on the same unauthorized-extraction assumption)"
+      ],
+      "test_status": "linkedin-post-writer eligible for cold-start test only; analyzer/capture marked BLOCKED",
+      "notes": "Where historical analysis is needed, we will substitute our own first-party, manually-exported LinkedIn analytics (already in docs/linkedin_posts/ in the main project) rather than this repo's Apify path -- this keeps the comparison fair without the authorization gap."
+    },
+    {
+      "id": "R5",
+      "name": "dorianganessa/li-toolkit",
+      "url": "https://github.com/dorianganessa/li-toolkit.git",
+      "commit": "4d8ccee17da54e7877fc133380f594807ca595a4",
+      "license": "MIT",
+      "discovered_skills_count": 0,
+      "relevant_entry_points": ["server/ (CLI + MCP analytics server, e.g. 'uv run li-toolkit draft --stdin')"],
+      "blocked_or_excluded": [
+        "extension/ (a Chrome browser extension for collecting LinkedIn data -- disabled entirely, no browser automation, no cookie/session access per protocol 2.R5 and 5)"
+      ],
+      "test_status": "server/draft-analysis path to be tested with manually-supplied first-party data only; blocked if no compliant local adapter is feasible",
+      "notes": "Not a SKILL.md-based skill -- it's an analytics CLI/MCP tool. Role in the tournament is 'analytics-assisted writer' (arm using the same base model), not an independent drafting arm. Will separately fixture-test its metric math per protocol Section 9."
+    },
+    {
+      "id": "R6",
+      "name": "social-media-skills/linkedin-skill",
+      "url": "https://github.com/social-media-skills/linkedin-skill.git",
+      "commit": "254dcb81dac22d346a8880e0b4830ef336671a5d",
+      "license": "MIT",
+      "discovered_skills_count": 1,
+      "relevant_entry_points": ["skills/linkedin-skill/scripts/lilib.py", "skills/linkedin-skill/scripts/page.py", "skills/linkedin-skill/scripts/render_images.py"],
+      "blocked_or_excluded": [
+        "references/woopsocial.md (promotes a third-party paid MCP/publishing service, WoopSocial, for actually posting to LinkedIn -- not installed, not connected, no API key created, no account mutation capability enabled)"
+      ],
+      "test_status": "drafting + local media preflight/rendering path eligible for cold-start test; publishing path never enabled",
+      "notes": "scripts/lilib.py and li_check.py do URL validation (no shorteners/redirects) for link cards -- local-only, no outbound network call confirmed."
+    }
+  ],
+  "cross_cutting_decisions": [
+    "No repo's publishing/auth/account-mutation capability is enabled in this project. All publishing stays manual, with human approval, per protocol hard gate G5.",
+    "No third-party scraping/extraction service (Apify) or browser extension is used to collect LinkedIn data. Historical analytics come only from the account owner's own manually-exported first-party data.",
+    "plugins/liftli/ in R1 is a duplicate packaging of skills/ in the same repo -- only skills/ is treated as canonical to avoid double-counting in the tournament.",
+    "R3's bundled browsing-skills umbrella (which includes a linkedin.com site-browsing module) is excluded wholesale, even though it ships inside the repo, since it is reference/attribution material from R3's own build process rather than a module we intend to invoke."
+  ]
+}

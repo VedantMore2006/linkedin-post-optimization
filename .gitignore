@@ -45,3 +45,6 @@ logs/
 
 # Local scratch space for generated candidate posts before they're logged
 experiments/**/scratch/
+
+# Raw vendor clones (inspected, not vendored into history — see artifacts/repo-audit.json)
+vendor/
