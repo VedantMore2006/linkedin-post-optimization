@@ -75,3 +75,25 @@ Re-run this same 7-way comparison through an independent judge (a fresh,
 context-free session) before treating this ranking as more than a directional
 signal — per the protocol's own mandatory 3-judge requirement, which this
 pilot did not meet.
+
+## Update: arm H (ensemble) added after human review
+
+Per protocol 6.1, an ensemble challenger (H) was built after seeing all 7
+cold-start results and reviewing the winner (R5) with the account owner.
+The owner's own critique — R5 was appropriately short but too thin on *why*
+each fix worked — is exactly the kind of complementary-module signal
+Section 10 asks for. H = R5's hook/brevity discipline + R3's mechanism-level
+technical explanation.
+
+| Anon ID | Q1 (16) | Q2 (12) | Q3 (14) | Q4 (12) | Q5 (10) | Q6 (8) | Q7 (8) | Q8 (8) | Q9 (6) | Q10 (6) | **Total** | Bracket |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H (R5 + R3 ensemble) | 16 | 12 | 14 | 9 | 10 | 8 | 6 | 6 | 3 | 4.5 | **88.5** | **pass, new best** |
+
+**New winner: H, 88.5/100** (up from R5's 86). Threshold check: Q1=4, Q2=4,
+Q3=4, Q4=3, Q5=4 — all ≥3 ✓; lowest criterion is Q9=2, not below 2 ✓. Passes
+outright, same as R5 did, but with the technical-depth gap closed.
+
+This is a live example of why the protocol insists on human review before
+finalizing a winner: the single-judge score alone picked R5; the account
+owner's read of R5 caught something the rubric's Q3 weighting under-scored
+on the first pass, and the ensemble it produced now beats every original arm.

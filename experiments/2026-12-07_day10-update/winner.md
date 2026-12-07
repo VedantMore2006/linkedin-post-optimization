@@ -1,7 +1,10 @@
 # Winner — 2026-12-07 Day 10 update pilot
 
-**Arm:** R5 (li-toolkit, analytics-assisted writer) — score 86/100, passes
-outright per `scorecard.md`.
+**Arm:** H — ensemble (R5's hook/brevity discipline + R3's mechanism-level
+technical explanation) — score 88.5/100, superseding R5 (86/100) after
+human review flagged R5 as too technically thin. See `scorecard.md` for the
+full score history and why the single-judge rubric under-weighted this on
+the first pass.
 
 **Publication status: `editorially_ready`, NOT `authorized_to_publish`.**
 Per protocol hard gate G5, a missing explicit human approval caps status at
@@ -11,11 +14,14 @@ editorially_ready. Nothing here has been posted.
 
 ## Final text
 
-92.7% less CPU time, same laptop, no GPU — here's the fix that did it.
+92.7% less CPU time, same laptop, no GPU — here's the actual mechanism, not just the headline.
 
-Our classroom-monitoring pipeline was re-running a 450-frame camera calibration on every pass, and running full PyTorch inference frame-by-frame on an Intel Core i5-10210U. Slow, and not something you can deploy at scale.
+Our classroom-monitoring pipeline had two real sources of waste: it re-ran a 450-frame camera calibration on every single pass (pure redundant work, zero accuracy benefit from redoing it), and it ran full PyTorch inference frame-by-frame on an Intel Core i5-10210U — a CPU PyTorch was never built to target.
 
-Day 10's fix: cache that calibration once per camera, export the pose model to OpenVINO INT8, and stop two models fighting over four CPU cores.
+Three fixes, each targeting a specific waste:
+— Cache the calibration once per camera (validated by resolution + rotation before reuse), so it runs once instead of every run.
+— Export the pose model to OpenVINO INT8 — int8 ops run natively on this CPU's vector instructions, which PyTorch's float32 graph doesn't use.
+— `max_workers=1` — two models were fighting over the same 4 physical cores; running them sequentially let each one actually use all 4.
 
 Measured on two real test clips: PyTorch 0.81–0.94 FPS. OpenVINO INT8 (yolo11n-pose) 4.66–5.82 FPS.
 
