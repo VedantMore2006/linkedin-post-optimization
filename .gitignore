@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.conda/
+
+# Node (in case a skill is JS/TS based)
+node_modules/
+dist/
+build/
+.next/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+credentials.json
+*.key
+*.pem
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large media (raw post visuals, not source-controlled by default)
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# Local scratch space for generated candidate posts before they're logged
+experiments/**/scratch/
